@@ -50,7 +50,7 @@ function Sumador() {
             const response = await axios.get(`${API_URL}/productos`);
             const productosFiltrados = response.data.filter(p => p.categoria === categoria);
             
-            productosFiltrados.sort((a, b) => a.producto.localeCompare(b.producto));
+            productosFiltrados.sort((a, b) => (a.producto || '').localeCompare(b.producto || ''));
             
             setProductos(productosFiltrados);
             setProductosFiltrados(productosFiltrados);
